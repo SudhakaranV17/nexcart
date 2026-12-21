@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: nexcart-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+
+      IDENTITY_RUNTIME_DB_PASSWORD: ${IDENTITY_RUNTIME_DB_PASSWORD:?Identity runtime password is required}
+      IDENTITY_MIGRATION_DB_PASSWORD: ${IDENTITY_MIGRATION_DB_PASSWORD:?Identity migration password is required}
+
+      TENANT_RUNTIME_DB_PASSWORD: ${TENANT_RUNTIME_DB_PASSWORD:?Tenant runtime password is required}
+      TENANT_MIGRATION_DB_PASSWORD: ${TENANT_MIGRATION_DB_PASSWORD:?Tenant migration password is required}
+
+      CATALOG_RUNTIME_DB_PASSWORD: ${CATALOG_RUNTIME_DB_PASSWORD:?Catalog runtime password is required}
+      CATALOG_MIGRATION_DB_PASSWORD: ${CATALOG_MIGRATION_DB_PASSWORD:?Catalog migration password is required}
+
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - nexcart_postgres_data:/var/lib/postgresql
+      - ../../backend/infrastructure/postgres/init/01-configure-roles.sql:/docker-entrypoint-initdb.d/01-configure-roles.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  nexcart_postgres_data:
+    name: nexcart_postgres_data
