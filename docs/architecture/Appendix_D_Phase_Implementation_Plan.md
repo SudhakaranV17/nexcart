@@ -164,7 +164,7 @@ Do not blindly copy version numbers from an old tutorial. Choose mutually compat
 
 ## D1.2 Create repository structure
 
-Use the exact structure in Appendix A. Create `frontend/apps/{web,seller,admin}`, `frontend/shared/{ui,api-client,types,utils}`, `frontend/shared/configs/{eslint,typescript}`, `backend/services`, `backend/shared-libraries`, `contracts/openapi`, `contracts/proto`, `contracts/events`, `infra/compose`, `infra/docker`, `infra/aws`, `scripts`, `docs/brd`, `docs/architecture`, `docs/adr`, `docs/runbooks` and `.github/workflows`.
+Use the exact structure in Appendix A. Create `frontend/apps/{web,seller,admin}`, `frontend/shared/{ui,api-client,types,utils}`, `frontend/shared/configs/{eslint,typescript}`, `backend/services`, `backend/shared-libraries`, `contracts/openapi`, `contracts/proto`, `contracts/events`, `infra/postgres`, `infra/docker`, `infra/aws`, `scripts`, `docs/brd`, `docs/architecture`, `docs/adr`, `docs/runbooks` and `.github/workflows`.
 
 - [ ] Keep one Git repository and one root Node workspace; do not create nested Git repositories.
 - [ ] Keep one root `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml` and `turbo.json`.
